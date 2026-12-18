@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>具身智能转型手册 · 10年全栈工程师专属(12周版)</title>
+<style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#1a2332;--sub:#5a6b82;--line:#e3e8ef;--acc:#0b6cff;--acc2:#0a4fb8;--warn:#b45309;--ok:#047857;--code:#0f172a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;}
+.layout{display:flex;max-width:1180px;margin:0 auto;}
+nav{width:230px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 14px;border-right:1px solid var(--line);background:var(--card);}
+nav .logo{font-weight:800;font-size:16px;margin-bottom:4px;color:var(--acc2);}
+nav .sub{font-size:12px;color:var(--sub);margin-bottom:18px;}
+nav a{display:block;padding:6px 10px;margin:2px 0;color:var(--ink);text-decoration:none;font-size:13.5px;border-radius:6px;border-left:3px solid transparent;}
+nav a:hover{background:#eef4ff;color:var(--acc2);}
+nav .grp{font-size:11.5px;color:var(--sub);margin:14px 10px 4px;letter-spacing:1px;}
+main{flex:1;min-width:0;padding:36px 44px 90px;}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px;margin-bottom:26px;}
+h1{font-size:26px;margin-bottom:6px;}
+h2{font-size:21px;color:var(--acc2);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--acc);display:inline-block;}
+h3{font-size:16.5px;margin:22px 0 10px;color:#0f2c5c;}
+h4{font-size:15px;margin:16px 0 6px;}
+p{margin:8px 0;}
+ul,ol{padding-left:22px;margin:8px 0;}
+li{margin:4px 0;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px;}
+th{background:#eef4ff;color:#0f2c5c;text-align:left;padding:8px 10px;border:1px solid var(--line);font-weight:700;}
+td{padding:7px 10px;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafbfd;}
+code{background:#eef2f7;padding:1px 6px;border-radius:4px;font-size:13px;font-family:"SF Mono",Consolas,Menlo,monospace;color:#0f2c5c;}
+pre{background:var(--code);color:#dbe7ff;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0;font-size:13px;line-height:1.6;}
+pre code{background:none;color:#dbe7ff;padding:0;}
+a{color:var(--acc);}
+.tag{display:inline-block;background:#eef4ff;color:var(--acc2);font-size:12px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;}
+.warn{background:#fff7ed;border-left:4px solid #ea580c;padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px;}
+.ok{background:#ecfdf5;border-left:4px solid #10b981;padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px;}
+.note{background:#eff6ff;border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px;}
+.chk{list-style:none;padding-left:4px;}
+.chk li{padding-left:26px;position:relative;margin:5px 0;}
+.chk li:before{content:"☐";position:absolute;left:0;color:var(--acc);font-size:16px;}
+.week{border-left:3px solid var(--acc);padding:10px 0 6px 18px;margin:14px 0;}
+.week b{color:var(--acc2);}
+.meta{color:var(--sub);font-size:13px;}
+.flow{background:#0f172a;color:#9fe8c8;padding:14px 18px;border-radius:8px;font-family:Consolas,monospace;font-size:13px;white-space:pre;overflow-x:auto;margin:12px 0;}
+.foot{color:var(--sub);font-size:12.5px;text-align:center;margin-top:30px;}
+@media(max-width:900px){nav{display:none;}main{padding:20px 16px;}section{padding:20px 16px;}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="logo">具身智能转型手册</div>
+<div class="sub">10年全栈 · 大专学历 · 12周<br>编制于 2026-12-18</div>
+<div class="grp">导览</div>
+<a href="#s0">0 · 使用说明</a>
+<a href="#s1">1 · 行业与就业(数据)</a>
+<a href="#s2">2 · 你的岗位定位</a>
+<a href="#s3">3 · 技术全景与核心概念</a>
+<a href="#s4">4 · 工具链与安装细节</a>
+<a href="#s5">5 · 12周学习计划</a>
+<a href="#s6">6 · 作品集项目A(端到端)</a>
+<a href="#s7">7 · 作品集项目B(数据平台)</a>
+<a href="#s8">8 · 求职冲刺</a>
+<a href="#s9">9 · 资源总索引</a>
+<a href="#s10">10 · 风险与FAQ</a>
+</nav>
+<main>
+
+<section id="s0">
+<h1>具身智能转型手册</h1>
+<p class="meta">面向对象:10年经验全栈软件工程师 · 大专学历 · 无资金压力的在职转型<br>目标岗位:机器人云平台 / 软件平台 / 数据闭环 / 工具链工程师(非算法岗)<br>总投入:12周 × 15-20h/周 ≈ 200h · GPU预算 ≤ 100元(租卡)</p>
+<div class="note"><b>核心逻辑:</b>你的编程能力不需要补课。要补的只有三样——领域认知(2周)、一次全链路实操(4周)、一个差异化作品集(2周)。剩下的是求职动作。本手册所有资源均为公开免费地址,均已核对可用。</div>
+<h3>最短可行路径(时间紧时只做这4段)</h3>
+<div class="flow">W2 环境跑通 → W4-5 项目A → W6-7 项目B → W9-12 求职
+(其余周次内容为增强项,可全部砍掉,不影响求职资格)</div>
+</section>
+
+<section id="s1">
+<h2>1 · 行业与就业市场(2026年公开数据)</h2>
+<h3>1.1 市场热度</h3>
+<table>
+<tr><th>指标</th><th>数据</th><th>来源</th></tr>
+<tr><td>具身智能招聘指数</td><td>2026年1-4月 <b>579</b>,去年同期 36,<b>约15倍</b>(AI行业整体8.7倍)</td><td>脉脉《2026春招职场洞察报告》</td></tr>
+<tr><td>行业平均月薪</td><td><b>6.2万元</b>(同比+5%);平均年薪33.4万,高于AI行业的29.1万</td><td>脉脉 / 猎聘大数据研究院</td></tr>
+<tr><td>人形机器人细分</td><td>新发职位同比 <b>+215.8%</b>,平均年薪 <b>40.61万</b></td><td>猎聘《2026机器人领域人才供需报告》</td></tr>
+<tr><td>人才缺口</td><td>技术人才需供比 <b>5.2 : 1</b>,全行业缺口约百万</td><td>国务院研究室(2026-03国新办吹风会)</td></tr>
+<tr><td>行业阶段</td><td>量产元年:智元第10000台下线、宇树A股上市、优必选/众擎扩产</td><td>公开报道</td></tr>
+</table>
+<h3>1.2 岗位分层与学历现实</h3>
+<table>
+<tr><th>层</th><th>岗位</th><th>学历门槛</th><th>薪资行情</th></tr>
+<tr><td>算法研发层</td><td>VLA / 运动控制 / 世界模型</td><td>硕士起步,严格卡</td><td>40万-200万/年(科锐国际:算法最高200万)</td></tr>
+<tr><td><b>软件平台层(你的目标)</b></td><td>云平台 / 数据闭环 / 工具链 / 架构</td><td>本科为主,经验与作品说话,可内推突破</td><td>40-80万年薪(数据平台),架构师50-90K·14薪</td></tr>
+<tr><td>现场工程层</td><td>装调 / 运维 / 调试</td><td>大专可投(有岗明确写)</td><td>8K-25K/月,场景调试19.5-30万/年</td></tr>
+<tr><td>数据层</td><td>采集员 / 标注</td><td>大专及以上(明确写)</td><td>日结150-300元;全职6-9K,专业岗过万</td></tr>
+</table>
+<div class="note"><b>学历样本数据(猎聘11.9万条机器人软件工程师岗位):</b>本科81.5% · 大专8.5% · 不限3.0%。约11.5%的岗位对大专敞开,且中小创业公司(行业主力)的用人决策在技术负责人手里——GitHub作品+内推可绕过HR学历筛。</div>
+<h3>1.3 你的匹配岗位与真实在招行情(2026年检索)</h3>
+<table>
+<tr><th>岗位</th><th>公司示例</th><th>薪资</th><th>要求</th><th>命中点</th></tr>
+<tr><td>机器人云平台研发工程师</td><td>自变量机器人(深圳)</td><td>约40K/月</td><td>3-10年 · Go/K8s/高并发 · MLOps加分</td><td>后端/分布式经验原样命中</td></tr>
+<tr><td>机器人软件开发工程师</td><td>求之科技(北京)</td><td>25-40K·15薪</td><td>5-10年 · 本科</td><td>经验区间完美</td></tr>
+<tr><td>机器人系统架构师</td><td>斜跃智能(杭州)</td><td>50-90K·14薪</td><td>10年以上 · 本科</td><td>十年经验,终点位</td></tr>
+<tr><td>数据平台/工具链工程师</td><td>多家本体厂</td><td>40-80万年薪</td><td>需求增速约2250%(媒体报道)</td><td>全栈+数据管线直接转</td></tr>
+<tr><td>具身智能部署/数据飞轮</td><td>无问硅一(深圳)</td><td>40-70K·15薪</td><td>经验不限 · 本科</td><td>可投,项目A/B覆盖</td></tr>
+</table>
+<p>批量招人的公司(2026在招规模):智元(466岗)· 魔法原子(424岗)· 银河通用(67岗)· 宇树(58岗)· 优必选;字节/华为/比亚迪/小鹏从大模型侧招VLA平台人才。地域:上海18.6% + 深圳17.6% + 北京11%;杭州/苏州/常州/东莞为集成商与数据商密集区。</p>
+</section>
+
+<section id="s2">
+<h2>2 · 你的岗位定位策略</h2>
+<h3>2.1 定位公式</h3>
+<div class="flow">十年全栈(高并发/设备接入/数据管线/视频流)
++ 机器人领域词汇(ROS2概念/数据格式/仿真)
++ 一个端到端项目 + 一个数据闭环平台
+= 机器人软件平台层工程师(供给稀缺,跳过学历筛)</div>
+<h3>2.2 经验翻译表(简历语言映射)</h3>
+<table>
+<tr><th>你的过去</th><th>简历/面试上写</th><th>对应机器人岗位JD原词</th></tr>
+<tr><td>IoT设备接入平台</td><td>设备注册/鉴权、指令下发与确认、遥测数据回流、设备影子</td><td>"设备接入、任务编排、远程操控、遥测数据链路、云边端协同"</td></tr>
+<tr><td>消息队列/高并发后端</td><td>弱网指令确认、幂等去重、限流降级、最终一致性设计</td><td>"低时延指令下发、状态回流最终一致、容量规划、故障演练"</td></tr>
+<tr><td>数据中台/ETL</td><td>数据管线设计、质检工作流、大规模任务调度、DataOps</td><td>"数据闭环、数据飞轮、DataOps"</td></tr>
+<tr><td>视频/流媒体经验</td><td>图像视频采集-存储-回放链路、时间轴同步</td><td>"回放质检、遥操作画面流、WebRTC"</td></tr>
+<tr><td>AI编程工具深度使用</td><td>工具链自动化、研发效能平台</td><td>"内部工具提效、MLOps"(行业最吃这个)</td></tr>
+</table>
+<h3>2.3 岗位搜索关键词(搜这些,别搜"算法工程师")</h3>
+<p><span class="tag">机器人云平台</span><span class="tag">机器人软件平台</span><span class="tag">数据闭环</span><span class="tag">数据飞轮</span><span class="tag">遥操作平台</span><span class="tag">仿真平台</span><span class="tag">机器人运维平台</span><span class="tag">DataOps</span><span class="tag">MLOps 机器人</span><span class="tag">具身智能 开发工程师(甄别JD后投)</span></p>
+<h3>2.4 渠道优先级</h3>
+<ol>
+<li><b>技术社区内推(第一优先):</b>LeRobot GitHub Discussions · HuggingFace Discord(经 huggingface.co 首页入口)· Lumina具身智能社区(Embodied-AI-Guide 仓库主页入口)· 国内LeRobot中文社区(dctx-team.github.io/lerobot-zh)</li>
+<li>脉脉机器人圈直接私信技术负责人;猎聘找行业猎头(行业猎头渗透率高)</li>
+<li>BOSS直聘海投(最低效,仅兜底;附作品视频链接前置提高通过率)</li>
+</ol>
+</section>
+
+<section id="s3">
+<h2>3 · 技术全景与核心概念(面试知识底盘)</h2>
+<h3>3.1 什么是VLA(Vision-Language-Action)</h3>
+<p>传统机器人分"感知→规划→控制"三个独立模块,接口损失信息;VLA把视觉+语言映射到同一向量空间,<b>直接输出动作</b>。范式:<b>VLM底座(理解"看到什么、指令是什么") + 动作生成头(输出关节/末端动作序列)</b>。这是把LLM应用开发经验迁移过来的最短桥——底座微调、量化、部署、Agent编排你全都做过。</p>
+<h3>3.2 模型对比表(必须能脱口而出)</h3>
+<table>
+<tr><th>模型</th><th>机构</th><th>规模</th><th>动作头</th><th>开源</th><th>对你的意义</th></tr>
+<tr><td>ACT</td><td>Stanford(ALOHA)</td><td>小</td><td>Transformer动作块(一次预测未来一整段动作序列,CVAE处理多模态)</td><td>✓</td><td><b>第一个学的策略</b>,50-100条示教即可训练,快出成果</td></tr>
+<tr><td>Diffusion Policy</td><td>Columbia/TRI</td><td>中</td><td>扩散模型迭代去噪生成动作(擅长多模态动作分布)</td><td>✓</td><td>项目A的对比实验项</td></tr>
+<tr><td>SmolVLA</td><td>HuggingFace</td><td>~1B(450M语言模型+SigLIP 400M视觉)</td><td>流匹配(flow matching)</td><td>✓</td><td><b>你能跑的唯一VLA</b>,消费级GPU/4GB+显存可微调</td></tr>
+<tr><td>pi0 / pi0.5</td><td>Physical Intelligence</td><td>3B</td><td>流匹配动作专家+VLM底座,50Hz控制</td><td>开源(openpi)</td><td>读懂博客与架构即可,不必跑</td></tr>
+<tr><td>OpenVLA</td><td>Stanford/Berkeley</td><td>7B</td><td>自回归动作token(Llama2底座+DINOv2/SigLIP双视觉编码)</td><td>✓ Apache2.0</td><td>架构理解;OXE数据集(97万真机episode)训练</td></tr>
+<tr><td>GR00T N1.5</td><td>NVIDIA</td><td>2.2B</td><td>双系统:System1快速动作+System2 VLM慢推理</td><td>✓</td><td>NVIDIA生态(Isaac/Jetson),了解即可</td></tr>
+</table>
+<h3>3.3 数据:行业的真正瓶颈(面试高频)</h3>
+<table>
+<tr><th>采集路线</th><th>方式</th><th>成本</th><th>代表</th></tr>
+<tr><td>遥操作</td><td>主从机械臂(leader-follower)/VR头显,记录关节轨迹+视觉+力反馈</td><td>设备贵,人力密集(行业日薪150-300元收数据)</td><td>ALOHA、各大本体厂数据中心</td></tr>
+<tr><td>Ego第一视角</td><td>戴头环/AI眼镜自然干活,伴随式记录</td><td>低,可众包(外卖/司机佩戴采集)</td><td>杭州多家数据商"六目Ego数据集"</td></tr>
+<tr><td>仿真合成</td><td>物理引擎+域随机化批量生成</td><td>最低,但有Sim-to-Real鸿沟</td><td>RoboTwin 2.0、Isaac Lab(百万级episode)</td></tr>
+</table>
+<p><b>数据闭环(你的项目B的主题):</b>采集(SOP)→ 上传 → 质检(回放/标记失败原因)→ 修复/重采 → 入库(标准格式)→ 训练 → 评测 → 失败案例回流为新采集任务。行业现状:数据服务商仍在用Excel台账管理——这就是全栈工程师的机会缺口。</p>
+<h3>3.4 Sim-to-Real(概念层,面试会问)</h3>
+<p>仿真95%成功率→真机可能只有60%。弥合手段:<b>域随机化</b>(训练时随机化光照/纹理/物体位置/物理参数,让策略学到不变特征)、更高物理保真仿真器、真机微调。你只需讲清概念+知道它决定仿真数据的上限。</p>
+<h3>3.5 ROS2 与平台层通信(概念2小时够用)</h3>
+<ul>
+<li>ROS2 = 机器人分布式中间件:Node(节点)/Topic(发布订阅)/Service(请求响应)/Action(长任务),底层DDS发现通信</li>
+<li>平台层岗位关注的是<b>机器人云平台架构</b>:设备影子、MQTT/gRPC/WebRTC、指令下发确认、遥测最终一致、OTA版本管理——全部是你十年主场,只需换机器人词汇</li>
+</ul>
+</section>
+
+<section id="s4">
+<h2>4 · 工具链与安装细节(全部免费)</h2>
+<h3>4.1 GPU方案(不是门槛)</h3>
+<table>
+<tr><th>方案</th><th>成本</th><th>适用</th></tr>
+<tr><td>本机16GB+显存显卡</td><td>0元</td><td>ACT/Diffusion/SmolVLA全部够用</td></tr>
+<tr><td><b>autoDL租4090(推荐)</b></td><td>约1.5-2.5元/小时,只在训练时开机,全程≤100元</td><td>无本机显卡者;镜像市场直接搜PyTorch+CUDA环境</td></tr>
+<tr><td>Google Colab免费</td><td>0元</td><td>备用;国内访问不稳定</td></tr>
+</table>
+<h3>4.2 LeRobot 安装(主框架,Hugging Face官方)</h3>
+<pre><code># 要求 Python 3.12+(硬性),Linux/WSL2,用 conda 或 uv 管理
+conda create -y -n lerobot python=3.12
+conda activate lerobot
+git clone https://github.com/huggingface/lerobot.git
+cd lerobot
+pip install -e ".[core_scripts,training,aloha,pusht]"   # 基础+训练+仿真
+pip install -e ".[smolvla]"    # W8 微调 SmolVLA 时装
+# Linux 构建报错时先装系统依赖:
+sudo apt-get install cmake build-essential python3-dev pkg-config \
+  libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev \
+  libswscale-dev libswresample-dev libavfilter-dev</code></pre>
+<p>仓库:<a href="https://github.com/huggingface/lerobot">github.com/huggingface/lerobot</a> ·
+文档:<a href="https://huggingface.co/docs/lerobot">huggingface.co/docs/lerobot</a> ·
+中文文档:<a href="https://dctx-team.github.io/lerobot-zh/">LeRobot中文文档</a> ·
+FAQ(含安装/训练/推理):docs 内 FAQ 页</p>
+<h3>4.3 LeRobotDataset v2 数据格式(项目B要对接的核心,必须吃透)</h3>
+<pre><code>dataset_dir/
+├── meta/
+│   ├── info.json            # fps、总episode数、chunk大小、特征定义
+│   ├── tasks.json           # 任务描述列表
+│   └── episodes/episode_000000.json   # 每条episode的任务/长度等
+├── videos/chunk-000/observation.images.*/episode_000000.mp4  # 分相机视频
+└── data/chunk-000/episode_000000.parquet             # 逐帧状态/动作</code></pre>
+<ul>
+<li>关键字段:<code>observation.state</code>(关节状态向量)、<code>observation.images.*</code>(相机)、<code>action</code>(动作向量)、<code>timestamp</code>、<code>episode_index</code>/<code>frame_index</code></li>
+<li>回放时间轴同步原理(项目B核心):以 <code>fps</code> 为基准,<code>视频第n帧 ↔ parquet第n行</code> 对齐播放</li>
+<li>公开数据集举例:<code>lerobot/pusht</code>、<code>lerobot/aloha_sim_transfer_cube_human</code>、<code>lerobot/robotwin_unified</code>(均在 huggingface.co/datasets)</li>
+</ul>
+<h3>4.4 仿真平台选型</h3>
+<table>
+<tr><th>平台</th><th>地址</th><th>特点</th><th>你用它做什么</th></tr>
+<tr><td><b>LeRobot内置gym环境</b>(pusht/aloha)</td><td>随lerobot安装</td><td>零配置,最快出活</td><td>W2跑通、W3录数据</td></tr>
+<tr><td><b>RoboTwin 2.0</b></td><td><a href="https://github.com/RoboTwin-Platform/RoboTwin">github.com/RoboTwin-Platform/RoboTwin</a></td><td>SAPIEN引擎,50个双臂任务,强域随机化;LeRobot已官方集成(见lerobot文档robotwin页);数据集 lerobot/robotwin_unified;排行榜 robotwin-platform.github.io/leaderboard</td><td>项目A可选平台(显存≥16GB)</td></tr>
+<tr><td>LIBERO</td><td><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">github.com/Lifelong-Robot-Learning/LIBERO</a></td><td>单臂操作基准,社区广泛使用</td><td>项目A可选平台</td></tr>
+<tr><td>SimplerEnv</td><td><a href="https://github.com/simpler-env/SimplerEnv">github.com/simpler-env/SimplerEnv</a></td><td>真实机器人数据集的仿真复现评估</td><td>了解(评估OpenVLA常用)</td></tr>
+<tr><td>Isaac Lab</td><td><a href="https://github.com/isaac-sim/IsaacLab">github.com/isaac-sim/IsaacLab</a></td><td>NVIDIA官方,大规模并行RL</td><td>仅了解,转型不需要</td></tr>
+<tr><td>MuJoCo</td><td><a href="https://mujoco.readthedocs.io/">mujoco.readthedocs.io</a></td><td>经典物理引擎</td><td>按需查阅</td></tr>
+</table>
+<h3>4.5 ROS2(概念级,2小时)</h3>
+<p>官方教程(只看前3节:入门/Node/Topic):<a href="https://docs.ros.org/">docs.ros.org</a> → 选Humble/Jazzy发行版 Beginner Tutorials。不必本机安装完整环境,读懂概念图即可。</p>
+</section>
+
+<section id="s5">
+<h2>5 · 12周学习计划(每周含任务/资源/自检)</h2>
+<div class="week"><b>W1 · 领域地图(不写代码,约8h)</b>
+<ol>
+<li>精读 <a href="https://github.com/TianxingChen/Embodied-AI-Guide">Embodied-AI-Guide</a>(10k+ star中文百科)三章:总览 / VLA概念 / 数据采集方式;其余章节通读标题建索引</li>
+<li>读 pi0 博客(physicalintelligence.company)与 SmolVLA 博客(<a href="https://huggingface.co/blog/smolvla">huggingface.co/blog/smolvla</a>),理解"VLM底座+动作头"</li>
+<li>OpenVLA论文只读Abstract+图1(arxiv 2406.09246)</li>
+<li>建立自己的术语表(Markdown,≥30条),每条=一句人话定义+一个Web领域类比</li>
+<li>ROS2概念2小时(docs.ros.org前3节)</li>
+</ol>
+<ul class="chk"><li>能向别人讲清:VLA是什么、和LLM应用开发的异同、数据从哪来</li><li>术语表≥30条</li></ul>
+</div>
+
+<div class="week"><b>W2 · LeRobot跑通(动手日,15h)</b>
+<ol>
+<li>按§4.2安装;跑通Push-T仿真训练ACT(跟官方文档Training章节):理解 dataset→train→eval→rollout视频 每一步</li>
+<li>加载预训练模型推理:<code>policy = make_policy(pretrained="lerobot/act_aloha_sim_transfer_cube_human")</code></li>
+<li>用Claude Code啃训练循环源码(<code>lerobot/policies/act/</code> + trainer):你提问验证,它讲解。画出"数据加载→观测编码→动作头→损失"流程图</li>
+<li>环境问题全记笔记(面试素材:"我怎么排查环境问题")</li>
+</ol>
+<ul class="chk"><li>Push-T训练完成,eval成功率有数字</li><li>能说出ACT输入/输出张量shape</li></ul>
+</div>
+
+<div class="week"><b>W3 · 数据侧(12h)</b>
+<ol>
+<li>吃透LeRobotDataset v2(§4.3):写脚本读 <code>lerobot/pusht</code> 公开数据集,打印每episode帧数/时长/动作统计</li>
+<li>在Aloha仿真录制自己的示教数据(几十条)→回放→可视化</li>
+<li>读Embodied-AI-Guide数据章节+行业报道,搞清遥操作/Ego/仿真三路线成本结构</li>
+<li>选做(显存≥16GB):过 RoboTwin 2.0 入门(LeRobot文档robotwin页有教程)</li>
+</ol>
+<ul class="chk"><li>能默写数据集目录结构与关键字段</li><li>有自己录的仿真数据</li><li>能讲清"数据成本为什么决定行业格局"</li></ul>
+</div>
+
+<div class="week"><b>W4-5 · 项目A:端到端仿真任务(详见§6)</b></div>
+<div class="week"><b>W6-7 · 项目B:数据闭环平台(详见§7,你的差异化杀招)</b></div>
+
+<div class="week"><b>W8 · VLA初体验+领域纵深(12h)</b>
+<ol>
+<li><code>pip install -e ".[smolvla]"</code>,在项目A数据集上微调SmolVLA(<a href="https://huggingface.co/blog/smolvla">官方博客</a>有教程),对比ACT效果——哪怕更差,"跑过VLA微调"就是经历</li>
+<li>读三家对比博客(架构差异):openpi(pi0流匹配) / OpenVLA(自回归token) / GR00T(<a href="https://github.com/NVIDIA/Isaac-GR00T">github.com/NVIDIA/Isaac-GR00T</a>双系统)</li>
+<li>写《一个全栈工程师视角的VLA笔记》发知乎/掘金/个人站=简历外链+社区名片</li>
+</ol>
+<ul class="chk"><li>GitHub两个仓库完整(A任务+数据+训练+分析;B平台+截图+部署说明)</li><li>能脱口而出ACT/Diffusion/SmolVLA在你任务上的成功率对比与原因</li></ul>
+</div>
+
+<div class="week"><b>W9 · 简历重写(8h)</b>:按§2.2翻译表重写;第一屏=项目A/B+架构图+视频链接;学历最后一行;GitHub置顶两仓库;剪90s演示视频合集(项目A训练过程+项目B操作)</div>
+<div class="week"><b>W10 · 目标清单(8h)</b>:按§2.1公司清单分城市建档(目标50家);岗位按§2.3关键词搜索;渠道按§2.4优先级执行——先在LeRobot Discussions/Discord发项目B求反馈(顺便被潜在雇主看到)</div>
+<div class="week"><b>W11-12 · 面试冲刺(详见§8题库)</b>:6+2个高频问题每个练5分钟口述;每场面试后复盘更新答案</div>
+</section>
+
+<section id="s6">
+<h2>6 · 作品集项目A:端到端仿真操作任务</h2>
+<p><b>目标:</b>仿真里完成一个 pick-and-place(或Push-T进阶),全流程独立走完。证明"懂机器人全链路"。</p>
+<h3>步骤</h3>
+<ol>
+<li>选平台:LeRobot内置环境(最稳)或 RoboTwin 2.0(显存≥16GB,更亮眼)或 LIBERO</li>
+<li>采集50-100条示教(遥操作仿真机械臂;键盘/手柄脚本控制即可)</li>
+<li>训练ACT(<code>lerobot-train</code>或scripts/train.py);效果不好换Diffusion Policy对比</li>
+<li>评估:成功率(100次rollout)+ 失败案例归类(遮挡?物体泛化?轨迹抖动?)</li>
+<li>README:任务截图、数据量、训练曲线、失败分析、复现命令</li>
+<li>剪30-60s演示视频(GIF亦可)</li>
+</ol>
+<h3>面试谈资(做完你自然获得)</h3>
+<p>"演示50条数据就能让策略学会一个任务"的体感;失败分析证明工程严谨性;"为什么ACT先于VLA"的取舍判断。</p>
+</section>
+
+<section id="s7">
+<h2>7 · 作品集项目B:机器人数据闭环平台(差异化杀招)</h2>
+<p><b>一句话:</b>给 LeRobotDataset 做一个Web管理台——"机器人数据集的 Jira + 网盘 + 质检台"。行业数据商还在Excel台账,你带工具进场。</p>
+<h3>功能(最小可用集,硬性上限5个页面/2周)</h3>
+<table>
+<tr><th>优先级</th><th>功能</th><th>实现要点</th></tr>
+<tr><td>P0</td><td>数据集登记与浏览</td><td>扫描目录解析 meta/info.json 与 episodes;展示任务/episode数/帧数/时长</td></tr>
+<tr><td>P0</td><td>Episode回放页</td><td>mp4用<code>&lt;video&gt;</code>播放 + parquet读出的关节状态曲线(Canvas/ECharts),以fps对齐时间轴同步播放</td></tr>
+<tr><td>P1</td><td>质检工作流</td><td>逐条标记 通过/失败原因(遮挡/抓空/超时),统计合格率</td></tr>
+<tr><td>P1</td><td>采集任务管理</td><td>任务定义(场景/物体/目标条数)→进度看板→完成度</td></tr>
+<tr><td>P2</td><td>子集导出</td><td>按质检筛选导出子集为标准 LeRobotDataset(可直接进训练)</td></tr>
+</table>
+<h3>技术选型(用你熟的,零学习成本)</h3>
+<p>FastAPI(或Go)+ SQLite/PostgreSQL + Vue/React;解析层Python读parquet(pandas/pyarrow)+ ffmpeg。加分项(有余力):对接SmolVLA训练任务提交(队列+进度)= "数据→训练"闭环。</p>
+<h3>面试价值</h3>
+<p>现场演示时,面试官看到的是"带着工具来的资深工程师",不是"想转行的人"。架构问题(回放同步/高并发/权限)全是你的十年主场。</p>
+</section>
+
+<section id="s8">
+<h2>8 · 求职冲刺:面试题库与谈判</h2>
+<h3>高频问题(每个练5分钟口述)</h3>
+<ol>
+<li><b>项目A链:</b>为什么选ACT?成功率?失败案例怎么分析?(讲数据量→训练→归因)</li>
+<li><b>取舍:</b>ACT / Diffusion Policy / VLA 各适合什么场景?(ACT:少数据快速出活;Diffusion:多模态动作分布;VLA:语言指令+泛化,数据/compute贵)</li>
+<li><b>Sim-to-Real:</b>是什么?域随机化解决什么?(概念层,§3.4)</li>
+<li><b>数据闭环怎么设计?</b>(用项目B回答,主场:采集SOP→质检→修复→入库→训练→评测→失败回流)</li>
+<li><b>平台架构:</b>你的平台B高并发点在哪?视频与关节曲线时间轴同步怎么实现?(fps对齐帧索引;讲你的十年工程经验)</li>
+<li><b>为什么转具身智能?</b>(答案骨架:"软件平台是行业瓶颈(万联证券:软件与算法已成为人形机器人规模化应用的主要瓶颈),我的十年经验正好压在瓶颈上,项目即证据")</li>
+<li><b>真机安全理解:</b>限位/急停/沙箱/灰度发布——平台层常问,答"安全边界由人类工程定义,模型不可自我定义"</li>
+<li><b>弱网指令下发怎么保证可靠?</b>(幂等/重试/设备影子/最终一致——把IoT经验直接讲)</li>
+</ol>
+<h3>薪资锚点(2026行情)</h3>
+<p>平台/软件层 <b>25-50K/月</b>;架构位 <b>50-90K·14薪</b>;数据平台 <b>40-80万/年</b>。低于你现有水平的offer直接拒。谈判筹码=项目B现场演示。公司清单:杭州(智元系/云深处/景联文等数据商)、深圳(自变量/求之/众擎/优必选)、上海(智元/傅利叶/银河通用分部)、北京(宇树分部/小米/京东)、苏州/常州(集成商)。</p>
+<div class="warn"><b>别碰:</b>任何"包就业培训班"(8-16周收费2-3万的机器人维修/具身智能速成班,大概率培训贷割韭菜);本手册全部资源免费公开可自学。</div>
+</section>
+
+<section id="s9">
+<h2>9 · 资源总索引(全部免费,已核对)</h2>
+<h3>知识库 / 教程</h3>
+<table>
+<tr><th>资源</th><th>地址</th><th>用途</th></tr>
+<tr><td>Embodied-AI-Guide(中文百科,10k+star)</td><td><a href="https://github.com/TianxingChen/Embodied-AI-Guide">github.com/TianxingChen/Embodied-AI-Guide</a></td><td>W1主教材,含RoboTwin实践教程</td></tr>
+<tr><td>LeRobot 官方文档</td><td><a href="https://huggingface.co/docs/lerobot">huggingface.co/docs/lerobot</a></td><td>安装/训练/数据集/FAQ(日常用)</td></tr>
+<tr><td>LeRobot 中文文档</td><td><a href="https://dctx-team.github.io/lerobot-zh/">dctx-team.github.io/lerobot-zh</a></td><td>中文对照,含RoboTwin 2.0页</td></tr>
+<tr><td>SmolVLA 博客(W8微调对象)</td><td><a href="https://huggingface.co/blog/smolvla">huggingface.co/blog/smolvla</a></td><td>架构+微调教程</td></tr>
+<tr><td>ROS2 官方教程</td><td><a href="https://docs.ros.org/">docs.ros.org</a></td><td>只看前3节概念</td></tr>
+<tr><td>Stanford CS223A 机器人学</td><td>YouTube 官方公开课</td><td>选看,补机器人学直觉</td></tr>
+</table>
+<h3>代码 / 平台</h3>
+<table>
+<tr><th>资源</th><th>地址</th><th>用途</th></tr>
+<tr><td>LeRobot</td><td><a href="https://github.com/huggingface/lerobot">github.com/huggingface/lerobot</a></td><td>主框架;Discussions=社区求助+求职曝光</td></tr>
+<tr><td>RoboTwin 2.0</td><td><a href="https://github.com/RoboTwin-Platform/RoboTwin">github.com/RoboTwin-Platform/RoboTwin</a></td><td>双臂仿真基准;排行榜 robotwin-platform.github.io/leaderboard</td></tr>
+<tr><td>LIBERO</td><td><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">github.com/Lifelong-Robot-Learning/LIBERO</a></td><td>项目A备选基准</td></tr>
+<tr><td>SimplerEnv</td><td><a href="https://github.com/simpler-env/SimplerEnv">github.com/simpler-env/SimplerEnv</a></td><td>真实数据集仿真评估</td></tr>
+<tr><td>openpi(pi0/pi0.5)</td><td><a href="https://github.com/Physical-Intelligence/openpi">github.com/Physical-Intelligence/openpi</a></td><td>架构理解(博客优先)</td></tr>
+<tr><td>OpenVLA</td><td><a href="https://github.com/openvla/openvla">github.com/openvla/openvla</a></td><td>架构理解(arXiv:2406.09246)</td></tr>
+<tr><td>Isaac GR00T</td><td><a href="https://github.com/NVIDIA/Isaac-GR00T">github.com/NVIDIA/Isaac-GR00T</a></td><td>NVIDIA VLA,了解</td></tr>
+<tr><td>Isaac Lab</td><td><a href="https://github.com/isaac-sim/IsaacLab">github.com/isaac-sim/IsaacLab</a></td><td>大规模RL仿真,了解</td></tr>
+<tr><td>MuJoCo</td><td><a href="https://mujoco.readthedocs.io/">mujoco.readthedocs.io</a></td><td>物理引擎文档</td></tr>
+</table>
+<h3>算力 / 数据集</h3>
+<table>
+<tr><th>资源</th><th>地址</th><th>说明</th></tr>
+<tr><td>autoDL(租4090)</td><td><a href="https://www.autodl.com">www.autodl.com</a></td><td>约1.5-2.5元/小时,全程预算≤100元</td></tr>
+<tr><td>公开数据集</td><td><a href="https://huggingface.co/datasets">huggingface.co/datasets</a> 搜 lerobot/</td><td>lerobot/pusht · aloha_sim_* · robotwin_unified</td></tr>
+<tr><td>Open X-Embodiment</td><td>robotics-transformer-x.github.io</td><td>97万真机episode跨本体数据集(了解)</td></tr>
+</table>
+<h3>社区 / 求职</h3>
+<table>
+<tr><th>资源</th><th>入口</th><th>说明</th></tr>
+<tr><td>Lumina具身智能社区</td><td>Embodied-AI-Guide 仓库README入口</td><td>国内最大具身社区,含招贤榜</td></tr>
+<tr><td>HuggingFace Discord</td><td>huggingface.co 首页底部入口</td><td>LeRobot官方频道</td></tr>
+<tr><td>行情报告(求职谈资)</td><td>脉脉/猎聘/科锐国际 2026年报告(公开报道可搜)</td><td>§1数据的出处</td></tr>
+</table>
+</section>
+
+<section id="s10">
+<h2>10 · 风险与FAQ</h2>
+<h3>风险对策表</h3>
+<table>
+<tr><th>风险</th><th>对策</th></tr>
+<tr><td>W2环境卡住(最常见)</td><td>锁Python 3.12;Ubuntu优先;报错直接丢给Claude Code;2小时无解→autoDL换官方镜像,别硬耗</td></tr>
+<tr><td>周时间不够</td><td>走最短路径:W2→W4-5→W6-7→W9-12;W1/W3/W8可压缩或后置</td></tr>
+<tr><td>项目B做大</td><td>硬性上限:5个页面/2周;功能再吸引人也砍,求职优先</td></tr>
+<tr><td>训练效果差</td><td>正常;失败分析本身就是面试素材,流程完整>结果漂亮</td></tr>
+<tr><td>投简历被学历筛</td><td>只投≤200人公司+创业公司;全部走社区/内推;简历附视频链接前置;第一屏放项目不放学历</td></tr>
+<tr><td>行业窗口期</td><td>2026-2030为经验型选手红利期(首批科班本科生2030年前后才毕业);12周计划宜早不宜迟</td></tr>
+</table>
+<h3>FAQ</h3>
+<p><b>Q:需要买机械臂吗?</b> 不需要。仿真路线零硬件;真机经验入职后公司会给。想加预算上限1000元可看LeRobot生态SO-ARM100(纯加分,非必需)。</p>
+<p><b>Q:要学强化学习吗?</b> 概念级即可(PPO/SAC是什么、模仿学习vs RL区别)。平台层岗位不考调参。</p>
+<p><b>Q:需要论文吗?</b> 不需要。作品集(2个GitHub仓库+视频+博客)的信号远强于论文。</p>
+<p><b>Q:学历会被永远卡住吗?</b> 算法岗会;平台层不会——供给稀缺+决策人在技术负责人+作品可演示。入职后学历彻底失效,经验说话。</p>
+<p><b>Q:12周里最不能砍的是什么?</b> W2跑通、项目A、项目B——这三个是"能找到工作"的全部证据链。</p>
+<div class="ok"><b>本周行动(3件事):</b>① 注册autoDL,按§4.2把LeRobot装起来;② 建术语表文档;③ 在LeRobot Discussions注册账号,发帖自我介绍+学习计划(社区存在感第一天开始积累)。</div>
+</section>
+
+<div class="foot">具身智能转型手册 · 为10年经验全栈工程师定制 · 编制于2026-12-18 · 数据基于公开行情(脉脉/猎聘/科锐国际2026报告),薪资仅供参考<br>配套文件:/home/ubuntu/具身智能转型学习计划.md(Markdown速查版)</div>
+</main>
+</div>
+</body>
+</html>
